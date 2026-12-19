@@ -193,6 +193,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Catatan gift yang dikirim pengguna langsung dari aplikasi.
+    match /giftLog/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
     match /frames/{id} {
       allow read: if signedIn();
       allow write: if isAdmin();
